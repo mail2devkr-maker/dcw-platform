@@ -4,6 +4,7 @@ export type Product = {
   id: string;
   name: string;
   category: string;
+  /** Official destination. A path starting with "/" is an overview page on dcw.co.in. */
   href: string;
   status: ProductStatus;
   statusLabel: string;
@@ -34,18 +35,18 @@ export const products: readonly Product[] = [
     status: "development-preview",
     statusLabel: "Development preview",
     summary:
-      "Local-first AI for software missions, with bounded execution, verifiable evidence, and a public read-only demo.",
+      "Local-first AI that plans and carries out software work, shows evidence for each step, and waits for the owner's approval. Try the public read-only demo.",
     ctaLabel: "Explore IRISH",
   },
   {
     id: "lam360",
     name: "LAM360",
     category: "Privacy-first remote monitoring platform",
-    href: "https://lam360.dcw.co.in",
+    href: "/products/lam360",
     status: "development-preview",
     statusLabel: "In development",
     summary:
-      "A privacy-first camera and viewer platform for owner-started remote monitoring, being developed around secure pairing, WebRTC live viewing, reconnect, media controls, and cross-platform mobile support.",
+      "Turns supported phones into a visible camera and a live viewer. Monitoring only starts when the owner starts it.",
     ctaLabel: "Explore LAM360",
     relationshipLabel: "DCW product · In development",
   },
@@ -53,11 +54,11 @@ export const products: readonly Product[] = [
     id: "ashengrid",
     name: "ASHENGRID: SURVIVAL",
     category: "Portrait survival shooter",
-    href: "https://ashengrid.dcw.co.in",
+    href: "/products/ashengrid",
     status: "development-preview",
     statusLabel: "In development",
     summary:
-      "An original one-hand portrait 3D survival shooter by DCW Games, combining fast combat with persistent shelter progression in a collapsed near-future world.",
+      "An original one-handed 3D survival shooter by DCW Games: fast combat, relay missions and a shelter worth rebuilding.",
     ctaLabel: "Explore ASHENGRID",
     relationshipLabel: "DCW Games · In development",
   },
@@ -69,7 +70,7 @@ export const products: readonly Product[] = [
     status: "live",
     statusLabel: "Live commerce site",
     summary:
-      "A premium full e-commerce experience for jewellery discovery and shopping, spanning bridal, diamond, gold and silver collections with certified-product trust, customer purchase flows, and KISNA catalogue integration.",
+      "A complete jewellery store online: bridal, diamond, gold and silver collections, customer accounts, checkout and the KISNA catalogue.",
     ctaLabel: "Visit Swarnanjali Jewels",
     relationshipLabel: "Designed & developed by DCW Technology",
     detailsHref: "/products/swarnanjali-jewels",
@@ -83,64 +84,73 @@ export const products: readonly Product[] = [
   },
 ];
 
-export const dcwCapabilities = [
-  {
-    title: "AI-enabled product engineering",
-    body: "AI-assisted workflows designed around contracts, evidence, validation, and human approval instead of unrestricted autonomy.",
-  },
-  {
-    title: "Digital product development",
-    body: "From product architecture to production software, DCW builds systems intended to become durable, owned products.",
-  },
+export type DcwCapability = {
+  title: string;
+  body: string;
+  /** A real build that demonstrates this capability. */
+  proof: { label: string; href: string };
+};
+
+export const dcwCapabilities: readonly DcwCapability[] = [
   {
     title: "Web platforms",
-    body: "Modern web experiences and operational platforms with accessibility, performance, search visibility, and maintainability built in.",
+    body: "Websites and operational platforms that load quickly, work with a keyboard or screen reader, and can be found in search.",
+    proof: { label: "FastQue", href: "https://fastque.com" },
   },
   {
-    title: "Mobile experiences",
-    body: "Mobile-first product flows designed for real customer and operator use, not desktop screens compressed onto a phone.",
+    title: "Online stores",
+    body: "Catalogue, search, customer accounts, wishlist, cart and checkout, joined to the way the shop already sells.",
+    proof: { label: "Swarnanjali Jewels", href: "/products/swarnanjali-jewels" },
+  },
+  {
+    title: "Mobile apps",
+    body: "Android and iOS products designed for a phone from the first sketch, not desktop screens squeezed down.",
+    proof: { label: "LAM360", href: "/products/lam360" },
+  },
+  {
+    title: "AI workflows",
+    body: "AI that does a defined job, shows evidence for what it did, and stops for a person where judgement matters.",
+    proof: { label: "IRISH", href: "https://irish.dcw.co.in" },
   },
   {
     title: "Business automation",
-    body: "Practical automation for repetitive operational work, with clear boundaries around authority, approvals, and exception handling.",
+    body: "Bookings, queues and other repeated daily work handled by software, with approvals and exceptions kept in view.",
+    proof: { label: "FastQue", href: "https://fastque.com" },
   },
   {
-    title: "Developer workflows",
-    body: "Local-first engineering, GitHub-centered delivery, validation gates, reproducible builds, and replaceable infrastructure.",
+    title: "Games",
+    body: "Original games by DCW Games, from the world and story to the combat loop and the builds.",
+    proof: { label: "ASHENGRID: SURVIVAL", href: "/products/ashengrid" },
   },
-  {
-    title: "Practical software ventures",
-    body: "Product ideas are grounded in concrete problems, with public descriptions limited to work that can be verified.",
-  },
-] as const;
+];
 
 export const dcwPrinciples = [
   {
-    title: "Owner control",
-    body: "High-risk actions stay behind explicit approval. Natural language can describe intent; it does not silently grant authority.",
+    title: "The owner stays in control",
+    body: "High-risk actions wait for a clear yes. Describing what you want is never treated as permission to do it.",
   },
   {
     title: "Evidence before claims",
-    body: "A result is not done because a model said so. Artifacts, diffs, tests, reports, or observable outcomes should support the claim.",
+    body: "Work is done when a test, a report or a visible result shows it, not when someone, or some model, says so.",
   },
   {
-    title: "Replaceable infrastructure",
-    body: "Hosting, models, and transport should remain replaceable so product ownership survives vendor change.",
+    title: "Nothing you cannot replace",
+    body: "Hosting, AI models and vendors can be swapped, so a product survives when a supplier changes.",
   },
   {
-    title: "Thoughtful automation",
-    body: "Automate the repeatable path, stop at the risk boundary, and keep people involved where judgment or approval matters.",
+    title: "Automate the repeatable part",
+    body: "Software takes the routine path and stops at the risky step, where a person decides.",
   },
   {
-    title: "Practical technology",
-    body: "Build for real customers, real operators, real repositories, and measurable workflows rather than technology theatre.",
+    title: "Practical over impressive",
+    body: "Built for real customers and the people running the business, and judged by whether the work gets easier.",
   },
   {
     title: "Secure by design",
-    body: "Finite capabilities, bounded authorization, revocation, and isolation of privileged control surfaces are product requirements.",
+    body: "Access is limited, can be withdrawn, and private controls are kept apart from public websites.",
   },
   {
-    title: "Long-term product ownership",
-    body: "Source, data, deployment choices, and operating knowledge should remain understandable and controllable by the owner.",
+    title: "Yours for the long term",
+    body: "Source, data and operating knowledge stay understandable and in the owner's hands.",
   },
 ] as const;

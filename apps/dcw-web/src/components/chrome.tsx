@@ -1,119 +1,94 @@
 import Link from "next/link";
-import { siteUrl } from "@dcw/brand";
+import { products } from "@dcw/brand";
 import { MobileNav } from "./mobile-nav";
+import { NavLinks } from "./nav-links";
+import { SmartLink } from "./smart-link";
 
 const links = [
-  { href: "/what-is-dcw", label: "What is DCW" },
   { href: "/products", label: "Products" },
   { href: "/capabilities", label: "Capabilities" },
+  { href: "/principles", label: "How we work" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export function SkipLink() {
   return (
-    <a
-      href="#main"
-      className="absolute left-4 top-0 z-50 -translate-y-full rounded-full bg-[color:var(--accent)] px-4 py-2 text-sm font-semibold text-[#041014] focus:translate-y-4"
-    >
+    <a href="#main" className="btn btn-gold absolute left-4 top-0 z-50 -translate-y-full focus:translate-y-4">
       Skip to content
     </a>
   );
 }
 
+export function Mark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
+      <rect width="64" height="64" rx="12" fill="#ffb423" />
+      <path fillRule="evenodd" d="M15 13h17c12 0 19 7.6 19 19s-7 19-19 19H15zm12 11v16h4.5c4.7 0 7.5-2.900 7.5-8s-2.800-8-7.5-8z" fill="#1b1022" />
+    </svg>
+  );
+}
+
 export function SiteHeader() {
   return (
-    <header className="relative sticky top-0 z-40 border-b border-white/10 bg-[#05070d]/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-        <Link href="/" className="group flex items-center gap-3 no-underline" aria-label="DCW home">
-          <span className="relative grid h-9 w-9 place-items-center rounded-xl border border-cyan-300/25 bg-cyan-300/[0.06] font-display text-sm font-bold text-cyan-100 shadow-[0_0_28px_rgba(103,232,249,.08)]">
-            D
-            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[color:var(--accent)] shadow-[0_0_12px_rgba(103,232,249,.9)]" />
-          </span>
-          <span>
-            <span className="font-display block text-lg font-semibold tracking-[-0.04em] text-white">DCW</span>
-            <span className="hidden text-[9px] font-semibold tracking-[0.16em] text-[color:var(--ink-muted)] uppercase sm:block">
-              Technology + Products
-            </span>
-          </span>
+    <header className="site-header">
+      <div className="wrap flex items-center justify-between gap-4 py-3.5">
+        <Link href="/" className="wordmark" aria-label="DCW home">
+          <Mark className="h-9 w-9" />
+          DCW
         </Link>
-
-        <nav aria-label="Primary" className="hidden items-center gap-5 text-sm lg:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[color:var(--ink-muted)] transition hover:text-white"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <a
-            href={siteUrl("irish")}
-            aria-label="Explore IRISH, a product powered by DCW"
-            className="rounded-full border border-cyan-300/25 bg-cyan-300/[0.05] px-4 py-2 font-semibold text-cyan-100 transition hover:border-cyan-200/60 hover:bg-cyan-300/[0.1]"
-          >
-            IRISH ↗
-          </a>
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+          <NavLinks links={links} className="nav-link" />
+          <Link href="/contact" className="btn btn-ink ml-4 min-h-11 py-2">Start a project</Link>
         </nav>
-        <MobileNav links={links} cta={{ href: siteUrl("irish"), label: "Explore IRISH" }} />
+        <MobileNav links={[...links, { href: "/what-is-dcw", label: "What is DCW?" }, { href: "/contact", label: "Start a project" }]} />
       </div>
     </header>
   );
 }
 
+const company = [
+  { href: "/what-is-dcw", label: "What is DCW?" },
+  { href: "/about", label: "About" },
+  { href: "/capabilities", label: "Capabilities" },
+  { href: "/principles", label: "How we work" },
+  { href: "/contact", label: "Contact" },
+];
+
+const legal = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
+  { href: "/security", label: "Security" },
+];
+
 export function SiteFooter() {
   const year = new Date().getUTCFullYear();
   return (
-    <footer className="mt-auto border-t border-white/10 bg-[#03050a] text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl border border-cyan-300/20 bg-cyan-300/[0.05] font-display font-bold text-cyan-100">
-              D
-            </span>
-            <div>
-              <p className="font-display text-2xl font-semibold tracking-[-0.04em]">DCW</p>
-              <p className="text-[10px] tracking-[0.16em] text-[color:var(--metal)] uppercase">
-                Technology + Product Development
-              </p>
-            </div>
-          </div>
-          <p className="mt-5 max-w-md text-sm leading-6 text-[color:var(--metal)]">
-            Digital products, AI-enabled solutions, web platforms, and practical automation.
-          </p>
-        </div>
-
+    <footer className="site-footer plum mt-auto">
+      <div className="wrap grid gap-10 pt-16 pb-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
-          <p className="text-xs tracking-[0.16em] text-cyan-200 uppercase">Explore</p>
-          <ul className="mt-3 space-y-2 text-sm text-slate-300">
-            <li><Link href="/what-is-dcw">What is DCW?</Link></li>
-            <li><Link href="/about">About DCW</Link></li>
-            <li><Link href="/products">Products</Link></li>
-            <li><Link href="/capabilities">Capabilities</Link></li>
-            <li><Link href="/principles">How DCW builds</Link></li>
-            <li><Link href="/contact">Contact</Link></li>
-          </ul>
+          <p className="wordmark"><Mark className="h-9 w-9" />DCW</p>
+          <p className="muted mt-4 max-w-sm">Digital products, designed and built start to finish.</p>
         </div>
-
-        <div>
-          <p className="text-xs tracking-[0.16em] text-violet-300 uppercase">Products & trust</p>
-          <ul className="mt-3 space-y-2 text-sm text-slate-300">
-            <li><a href="https://fastque.com">FastQue</a></li>
-            <li><a href={siteUrl("irish")}>IRISH</a></li>
-            <li><Link href="/privacy">Privacy</Link></li>
-            <li><Link href="/security">Security</Link></li>
-            <li><Link href="/terms">Terms</Link></li>
-          </ul>
-        </div>
+        <FooterList title="Products" items={products.map((product) => ({ href: product.detailsHref ?? product.href, label: product.name }))} />
+        <FooterList title="Company" items={company} />
+        <FooterList title="Legal" items={legal} />
       </div>
-
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-4 text-xs text-[color:var(--metal)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span>© {year} DCW. All rights reserved.</span>
-          <span>Technology and products built for practical work.</span>
-        </div>
+      <div className="wrap pb-8">
+        <p className="muted border-t border-[color:var(--line)] pt-6 text-base">© {year} DCW. All rights reserved.</p>
       </div>
     </footer>
+  );
+}
+
+function FooterList({ title, items }: { title: string; items: ReadonlyArray<{ href: string; label: string }> }) {
+  return (
+    <div>
+      <h2 className="text-base font-bold tracking-normal">{title}</h2>
+      <ul className="mt-2">
+        {items.map((item) => (
+          <li key={item.href}><SmartLink href={item.href}>{item.label}</SmartLink></li>
+        ))}
+      </ul>
+    </div>
   );
 }

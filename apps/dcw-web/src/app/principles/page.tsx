@@ -1,31 +1,30 @@
 import { dcwPrinciples } from "@dcw/brand";
-import { Container, Eyebrow } from "@dcw/ui";
+import { ContactBand, PageTop } from "@/components/sections";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Principles",
-  description: "DCW product principles: owner control, evidence, replaceable infrastructure, and secure-by-design thinking.",
+  title: "How we work",
+  description: "The seven principles behind DCW products: owner control, evidence before claims, replaceable parts, careful automation and security by design.",
   path: "/principles",
 });
 
 export default function PrinciplesPage() {
   return (
-    <main id="main" className="dcw-page">
-      <Container className="py-16 sm:py-20">
-        <Eyebrow>Principles</Eyebrow>
-        <h1 className="font-display mt-3 text-4xl">A long-term way of building</h1>
-        <ol className="mt-10 space-y-8">
-          {dcwPrinciples.map((item, index) => (
-            <li key={item.title} className="grid gap-2 md:grid-cols-[4rem_1fr]">
-              <span className="font-display text-2xl text-[color:var(--accent)]">{String(index + 1).padStart(2, "0")}</span>
-              <div>
-                <h2 className="text-xl font-semibold">{item.title}</h2>
-                <p className="mt-2 text-[color:var(--ink-muted)]">{item.body}</p>
-              </div>
-            </li>
+    <main id="main">
+      <PageTop title="Seven rules we build by">
+        <p>They apply to our own products and to anything we build for someone else.</p>
+      </PageTop>
+      <section className="plum">
+        <div className="wrap band grid gap-x-16 gap-y-12 md:grid-cols-2">
+          {dcwPrinciples.map((item) => (
+            <article key={item.title}>
+              <h2 className="text-[clamp(1.5rem,1.2rem+1vw,2.1rem)]">{item.title}</h2>
+              <p className="muted mt-3 max-w-xl text-lg">{item.body}</p>
+            </article>
           ))}
-        </ol>
-      </Container>
+        </div>
+      </section>
+      <ContactBand />
     </main>
   );
 }

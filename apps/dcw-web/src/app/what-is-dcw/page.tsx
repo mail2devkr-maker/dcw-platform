@@ -1,13 +1,14 @@
-import Link from "next/link";
 import { DCW, siteUrl } from "@dcw/brand";
-import { Container } from "@dcw/ui";
-import { ProductGrid } from "@/components/product-grid";
-import { pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { ProductPanels } from "@/components/product-grid";
+import { ContactBand, PageTop } from "@/components/sections";
+import { breadcrumb, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "What is DCW? Technology & Product Development Brand",
-  description: DCW.definition,
+  title: "What is DCW? Technology and product development brand",
+  description: "DCW at dcw.co.in is the technology and product development brand behind FastQue and IRISH. It is not DCW Limited, the chemical company.",
   path: "/what-is-dcw",
+  absoluteTitle: true,
 });
 
 const dcwUrl = siteUrl("dcw");
@@ -20,12 +21,12 @@ const faqs = [
   {
     question: "What does DCW build?",
     answer:
-      "DCW builds digital products, AI-enabled solutions, web and mobile platforms, business automation systems, and practical software ventures.",
+      "DCW builds digital products, AI-enabled solutions, web and mobile platforms, business automation systems, games and other practical software.",
   },
   {
     question: "Which products and platforms are built by DCW?",
     answer:
-      "FastQue and IRISH are products powered by DCW. LAM360 and ASHENGRID: SURVIVAL are active products in development. Swarnanjali Jewels is a live full e-commerce website designed and developed by DCW Technology for premium jewellery discovery and shopping.",
+      "FastQue and IRISH are products powered by DCW. LAM360 and ASHENGRID: SURVIVAL are active products in development. Swarnanjali Jewels is a live online jewellery store designed and developed by DCW Technology.",
   },
   {
     question: "Is this DCW the same as DCW Limited?",
@@ -35,201 +36,73 @@ const faqs = [
   {
     question: "What does DCW stand for?",
     answer:
-      "DCW is currently used as the public brand name for this technology and product development brand. No expanded company name is being presented publicly on this site at this time.",
+      "DCW is the public name of this technology and product development brand. We do not publish a longer form of the name.",
   },
 ];
 
 export default function WhatIsDcwPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": `${dcwUrl}/what-is-dcw#webpage`,
-        url: `${dcwUrl}/what-is-dcw`,
-        name: "What is DCW? Technology & Product Development Brand",
-        description: DCW.definition,
-        isPartOf: { "@id": `${dcwUrl}/#website` },
-        about: { "@id": `${dcwUrl}/#organization` },
-        mainEntity: { "@id": `${dcwUrl}/#organization` },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${dcwUrl}/what-is-dcw#faq`,
-        mainEntity: faqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${dcwUrl}/what-is-dcw#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "DCW",
-            item: dcwUrl,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "What is DCW?",
-            item: `${dcwUrl}/what-is-dcw`,
-          },
-        ],
-      },
-    ],
-  };
+  const graph = [
+    {
+      "@type": "WebPage",
+      "@id": `${dcwUrl}/what-is-dcw#webpage`,
+      url: `${dcwUrl}/what-is-dcw`,
+      name: "What is DCW? Technology & Product Development Brand",
+      description: DCW.definition,
+      isPartOf: { "@id": `${dcwUrl}/#website` },
+      about: { "@id": `${dcwUrl}/#organization` },
+      mainEntity: { "@id": `${dcwUrl}/#organization` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${dcwUrl}/what-is-dcw#faq`,
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+    breadcrumb("What is DCW?", "/what-is-dcw"),
+  ];
 
   return (
-    <main id="main" className="dcw-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <main id="main">
+      <JsonLd graph={graph} />
+      <PageTop title="What is DCW?">
+        <p>{DCW.definition}</p>
+      </PageTop>
+      <ProductPanels />
 
-      <Container className="py-16 sm:py-24">
-        <div className="ai-kicker">
-          <span className="ai-kicker-dot" aria-hidden="true" />
-          DCW explained
-        </div>
-
-        <h1 className="font-display mt-6 max-w-4xl text-5xl font-semibold tracking-[-0.055em] sm:text-7xl">
-          What is <span className="ai-gradient-text">DCW?</span>
-        </h1>
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
-          <article className="ai-panel p-7 sm:p-10">
-            <p className="text-xl leading-9 text-[#dce8f7] sm:text-2xl">{DCW.definition}</p>
-            <div className="ai-rule my-8" />
-            <p className="leading-8 text-[color:var(--ink-muted)]">
-              In the context of <strong className="text-white">dcw.co.in</strong>, DCW refers specifically to this
-              technology and product development brand. The same three-letter acronym is also used by unrelated
-              organizations in other industries, so this page exists to make the identity and context explicit.
-            </p>
-          </article>
-
-          <aside className="ai-panel p-7">
-            <p className="text-xs font-semibold tracking-[0.18em] text-[color:var(--accent)] uppercase">
-              Quick answer
-            </p>
-            <dl className="mt-6 space-y-5 text-sm">
-              <div>
-                <dt className="text-[color:var(--ink-muted)]">Category</dt>
-                <dd className="mt-1 font-semibold text-white">Technology & product development</dd>
-              </div>
-              <div>
-                <dt className="text-[color:var(--ink-muted)]">Focus</dt>
-                <dd className="mt-1 font-semibold text-white">AI, digital products, platforms & automation</dd>
-              </div>
-              <div>
-                <dt className="text-[color:var(--ink-muted)]">Featured builds</dt>
-                <dd className="mt-1 font-semibold text-white">FastQue · IRISH · LAM360 · ASHENGRID · Swarnanjali Jewels</dd>
-              </div>
-              <div>
-                <dt className="text-[color:var(--ink-muted)]">Official web identity</dt>
-                <dd className="mt-1 font-semibold text-white">dcw.co.in</dd>
-              </div>
-            </dl>
-          </aside>
-        </div>
-      </Container>
-
-      <section className="border-y border-[color:var(--line)] bg-white/[0.012]">
-        <Container className="py-16 sm:py-20">
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.18em] text-violet-300 uppercase">Disambiguation</p>
-              <h2 className="font-display mt-3 text-4xl font-semibold tracking-[-0.045em]">
-                Which DCW is this?
-              </h2>
-            </div>
-            <div className="space-y-5 text-lg leading-8 text-[color:var(--ink-muted)]">
-              <p>
-                <strong className="text-white">This DCW is the technology and product development brand behind FastQue
-                and IRISH, with LAM360 and ASHENGRID: SURVIVAL actively in development, and the team that designed and
-                developed the Swarnanjali Jewels e-commerce platform.</strong>{" "}It focuses on building software
-                products, AI-enabled systems, web platforms, mobile experiences, games, e-commerce, and automation.
-              </p>
-              <p>
-                It is <strong className="text-white">not affiliated with DCW Limited</strong>, the Indian chemical
-                manufacturing company, and it is not intended to represent other organizations, programs, or acronyms
-                that also use the letters DCW.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section>
-        <Container className="py-16 sm:py-24">
-          <p className="text-xs font-semibold tracking-[0.18em] text-[color:var(--accent)] uppercase">
-            Products & platforms by DCW
+      <section className="wrap band split">
+        <h2>Which DCW is this?</h2>
+        <div className="prose text-lg">
+          <p>
+            On <strong>dcw.co.in</strong>, DCW means the brand behind FastQue and IRISH, with LAM360 and ASHENGRID:
+            SURVIVAL in development, and the team that designed and developed Swarnanjali Jewels.
           </p>
-          <h2 className="font-display mt-3 max-w-3xl text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
-            Real products and platforms make the brand concrete.
-          </h2>
-
-          <div className="mt-10">
-            <ProductGrid compact headingLevel={3} />
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-y border-[color:var(--line)] bg-white/[0.012]">
-        <Container className="py-16 sm:py-24">
-          <p className="text-xs font-semibold tracking-[0.18em] text-violet-300 uppercase">What DCW builds</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["01", "Digital products", "Software products built around real customer and operator needs."],
-              ["02", "AI-enabled solutions", "Practical AI workflows with evidence, validation, and bounded control."],
-              ["03", "Web & mobile platforms", "Modern product experiences designed for performance and long-term ownership."],
-              ["04", "Business automation", "Systems that reduce repetitive operational work without hiding important decisions."],
-            ].map(([code, title, body]) => (
-              <article key={title} className="ai-panel p-6">
-                <span className="font-mono text-[10px] text-[color:var(--accent)]">{code}</span>
-                <h3 className="mt-7 text-lg font-semibold text-white">{title}</h3>
-                <p className="mt-3 text-sm leading-6 text-[color:var(--ink-muted)]">{body}</p>
-              </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section>
-        <Container className="py-16 sm:py-24">
-          <p className="text-xs font-semibold tracking-[0.18em] text-[color:var(--accent)] uppercase">
-            Frequently asked questions
+          <p>
+            It is <strong>not affiliated with DCW Limited</strong>, the Indian chemical manufacturing company, or with
+            any other organisation or programme that uses the letters DCW.
           </p>
-          <h2 className="font-display mt-3 text-4xl font-semibold tracking-[-0.045em]">DCW, in plain language.</h2>
+        </div>
+      </section>
 
-          <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
+      <section className="plum">
+        <div className="wrap band split">
+          <h2>Common questions</h2>
+          <div className="rules">
             {faqs.map((item) => (
-              <article key={item.question} className="grid gap-3 py-7 md:grid-cols-[0.72fr_1.28fr]">
-                <h3 className="font-semibold text-white">{item.question}</h3>
-                <p className="leading-7 text-[color:var(--ink-muted)]">{item.answer}</p>
+              <article key={item.question}>
+                <h3>{item.question}</h3>
+                <p className="muted mt-2">{item.answer}</p>
               </article>
             ))}
           </div>
-
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link
-              href="/products"
-              className="inline-flex min-h-11 items-center rounded-full bg-[color:var(--accent)] px-5 text-sm font-bold text-[#041014]"
-            >
-              Explore DCW products
-            </Link>
-            <Link
-              href="/about"
-              className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 text-sm font-semibold text-white"
-            >
-              About DCW
-            </Link>
-          </div>
-        </Container>
+        </div>
       </section>
+      <ContactBand />
     </main>
   );
 }

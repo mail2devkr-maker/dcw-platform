@@ -1,14 +1,18 @@
 import Link from "next/link";
+import { PageTop } from "@/components/sections";
+
+export const metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <main id="main" className="dcw-page mx-auto max-w-6xl px-5 py-24 sm:px-8">
-      <p className="text-xs tracking-[0.16em] uppercase text-[color:var(--accent)]">404</p>
-      <h1 className="font-display mt-3 text-4xl">This page is not here.</h1>
-      <p className="mt-4 text-[color:var(--ink-muted)]">The address may have moved, or it never existed.</p>
-      <Link href="/" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[color:var(--accent)] px-5 font-semibold text-[#041014]">
-        Return home
-      </Link>
+    <main id="main">
+      <PageTop title="We can't find that page">
+        <p>The address may have changed or been typed differently.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/" className="btn btn-gold">Go to the home page</Link>
+          <Link href="/products" className="btn btn-line text-[color:var(--ink)] hover:text-white">See our products</Link>
+        </div>
+      </PageTop>
     </main>
   );
 }

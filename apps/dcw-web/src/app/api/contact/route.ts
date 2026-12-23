@@ -126,7 +126,7 @@ export async function POST(request: Request) {
   const to = process.env.CONTACT_TO_EMAIL;
   if (!to) {
     return jsonResponse(
-      { ok: false, error: "Contact delivery is not configured yet. Please try again later." },
+      { ok: false, error: "The contact form is not available right now. Please try again later." },
       { status: 503 },
     );
   }

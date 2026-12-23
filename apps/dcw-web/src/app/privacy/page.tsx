@@ -1,33 +1,34 @@
-import { Container, Eyebrow } from "@dcw/ui";
+import Link from "next/link";
+import { PageTop } from "@/components/sections";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Privacy",
-  description: "Privacy notice for the public DCW website.",
+  description: "What the DCW website collects, why, and what it does not do: no account, no advertising cookies, and no sale of your details.",
   path: "/privacy",
 });
 
 export default function PrivacyPage() {
   return (
-    <main id="main" className="dcw-page">
-      <Container className="py-16 sm:py-20">
-        <Eyebrow>Legal</Eyebrow>
-        <h1 className="font-display mt-3 text-4xl">Privacy</h1>
-        <div className="mt-8 max-w-2xl space-y-4 text-[color:var(--ink-muted)]">
+    <main id="main">
+      <PageTop title="Privacy" />
+      <div className="wrap pb-[clamp(3.75rem,8vw,7.5rem)]">
+        <div className="prose text-lg">
+          <p>This website gives information about DCW. You do not need an account to use it.</p>
+          <h2>When you write to us</h2>
           <p>
-            This public website is a marketing and information surface. It does not require an account. It does not
-            connect to privileged IRISH control, owner identity, or local filesystems.
+            The <Link href="/contact" className="link">contact form</Link> sends us the name, email, subject and message you
+            enter. We use them to reply, and we do not sell them.
           </p>
+          <h2>When you visit</h2>
           <p>
-            If you submit the contact form, we process the name, email, subject, and message you provide in order to
-            respond. We do not sell that information.
+            Our hosting may log your IP address, browser type and the page you asked for, as part of running the site. We
+            do not use advertising cookies here.
           </p>
-          <p>
-            Hosting logs may include IP address, user agent, and request path as part of ordinary site operation. We do
-            not use advertising cookies on this site.
-          </p>
+          <h2>What this site cannot reach</h2>
+          <p>It is not connected to private IRISH controls, owner accounts or anyone&apos;s local files.</p>
         </div>
-      </Container>
+      </div>
     </main>
   );
 }

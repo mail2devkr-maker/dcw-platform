@@ -1,17 +1,12 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
-import Link from "next/link";
+import { useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
+import { NavLinks, type NavItem } from "./nav-links";
 
-export function MobileNav({
-  links,
-  cta,
-}: {
-  links: Array<{ href: string; label: string }>;
-  cta: { href: string; label: string };
-}) {
+export function MobileNav({ links }: { links: readonly NavItem[] }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+
   return (
     <div
       className="lg:hidden"
@@ -21,32 +16,23 @@ export function MobileNav({
           triggerRef.current?.focus();
         }
       }}
+      onBlur={(event: FocusEvent<HTMLDivElement>) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
     >
       <button
         type="button"
         ref={triggerRef}
-        aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-        className="min-h-11 min-w-11 rounded-md border border-[color:var(--line-strong)] px-3 text-sm"
+        className="btn btn-line min-h-11 px-4 py-2"
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((value) => !value)}
       >
         {open ? "Close" : "Menu"}
       </button>
-      <div
-        id="mobile-menu"
-        hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-[color:var(--line)] bg-[color:var(--canvas)] px-5 py-4"
-      >
-        <nav aria-label="Mobile" className="flex flex-col gap-3 text-base">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              {link.label}
-            </Link>
-          ))}
-          <a href={cta.href} className="pt-2 font-semibold" onClick={() => setOpen(false)}>
-            {cta.label}
-          </a>
+      <div id="mobile-menu" hidden={!open} className="menu">
+        <nav aria-label="Mobile" className="wrap py-3">
+          <NavLinks links={links} onNavigate={() => setOpen(false)} />
         </nav>
       </div>
     </div>

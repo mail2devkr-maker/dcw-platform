@@ -1,29 +1,34 @@
-import { Container, Eyebrow } from "@dcw/ui";
+import Link from "next/link";
+import { PageTop } from "@/components/sections";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Security",
-  description: "Security posture and responsible disclosure for DCW public websites.",
+  description: "How to report a security problem in a public DCW website.",
   path: "/security",
 });
 
 export default function SecurityPage() {
   return (
-    <main id="main" className="dcw-page">
-      <Container className="py-16 sm:py-20">
-        <Eyebrow>Security</Eyebrow>
-        <h1 className="font-display mt-3 text-4xl">Responsible disclosure</h1>
-        <div className="mt-8 max-w-2xl space-y-4 text-[color:var(--ink-muted)]">
+    <main id="main">
+      <PageTop title="Report a security problem" />
+      <div className="wrap pb-[clamp(3.75rem,8vw,7.5rem)]">
+        <div className="prose text-lg">
           <p>
-            Report suspected vulnerabilities in public DCW websites through the contact form with the subject
-            “Security”. Do not include secrets in the initial message if they can be rotated first.
+            If you find a weakness in a public DCW website, tell us through the{" "}
+            <Link href="/contact" className="link">contact form</Link> with the subject “Security”.
           </p>
           <p>
-            Privileged IRISH endpoints are intentionally separate from this site. Public demos are mocked and
-            read-only. They must not call owner filesystems, live GitHub writes, terminals, or control bearers.
+            Say which page is affected and how to repeat the problem. Please leave passwords, keys and other people&apos;s
+            data out of your first message.
+          </p>
+          <h2>What is separate from this site</h2>
+          <p>
+            Private IRISH systems are kept apart from this website. The public demo uses sample data and is read-only, so
+            it cannot reach anyone&apos;s files, terminal or GitHub account.
           </p>
         </div>
-      </Container>
+      </div>
     </main>
   );
 }

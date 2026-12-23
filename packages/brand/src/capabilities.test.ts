@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { irishCapabilities } from "./capabilities.ts";
-import { products } from "./catalog.ts";
+import { dcwCapabilities, products } from "./catalog.ts";
 import { DCW, PRIVILEGED_HOSTS, PUBLIC_HOSTS, PUBLIC_URLS, siteUrl } from "./identity.ts";
 
 test("Web Intelligence is never advertised as live", () => {
@@ -28,12 +28,21 @@ test("DCW public catalog contains live and explicitly labeled in-development bui
   assert.deepEqual(products.map((product) => product.href), [
     "https://fastque.com",
     "https://irish.dcw.co.in",
-    "https://lam360.dcw.co.in",
-    "https://ashengrid.dcw.co.in",
+    "/products/lam360",
+    "/products/ashengrid",
     "https://swarnanjalijewels.in",
   ]);
   assert.match(products.find((product) => product.id === "swarnanjali-jewels")?.relationshipLabel ?? "", /DCW Technology/);
   assert.ok(products.every((product) => product.category && product.summary && product.ctaLabel && product.statusLabel));
+});
+
+test("every DCW capability points to a build in the public catalog", () => {
+  const destinations = new Set(products.flatMap((product) => [product.href, product.detailsHref]));
+  for (const capability of dcwCapabilities) assert.ok(destinations.has(capability.proof.href), capability.title);
+});
+
+test("DCW search snippet fits without truncation", () => {
+  assert.ok(DCW.metaDescription.length <= 160);
 });
 
 test("DCW definition names only the verified public products", () => {
