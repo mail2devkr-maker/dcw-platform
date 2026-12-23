@@ -19,8 +19,8 @@ test("pageMeta produces canonical URL and OpenGraph metadata", () => {
 
 test("every page carries the share image for link previews", () => {
   const meta = pageMeta({ title: "Contact", description: "Contact DCW", path: "/contact" });
-  assert.match(JSON.stringify(meta.openGraph?.images), /\/opengraph-image/);
-  assert.match(JSON.stringify(meta.twitter?.images), /\/opengraph-image/);
+  assert.match(JSON.stringify(meta.openGraph?.images), /\/share\.jpg/);
+  assert.match(JSON.stringify(meta.twitter?.images), /\/share\.jpg/);
 });
 
 test("absolute titles are not given a second DCW suffix", () => {

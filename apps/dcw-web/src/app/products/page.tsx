@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { products, siteUrl } from "@dcw/brand";
 import { JsonLd } from "@/components/json-ld";
-import { ProductRows } from "@/components/product-grid";
+import { ProductChapters } from "@/components/product-grid";
 import { ContactBand, PageTop } from "@/components/sections";
 import { breadcrumb, pageMeta } from "@/lib/seo";
 
@@ -52,8 +52,8 @@ export default function ProductsPage() {
           being built, and we say so.
         </p>
       </PageTop>
-      <ProductRows />
-      <p className="wrap py-12 text-xl">
+      <ProductChapters detailed />
+      <p className="wrap relative bg-[color:var(--canvas)] py-16 text-xl">
         Who is behind these? <Link href="/what-is-dcw" className="link">Read what DCW is</Link>.
       </p>
       <ContactBand />

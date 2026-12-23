@@ -15,7 +15,7 @@ export function pageMeta(input: {
   const base = siteUrl("dcw");
   const url = `${base}${input.path}`;
   const image = {
-    url: `${base}/opengraph-image`,
+    url: `${base}/share.jpg`,
     width: 1200,
     height: 630,
     alt: "DCW designs and builds digital products, start to finish.",

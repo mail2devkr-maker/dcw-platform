@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ProductPanels } from "@/components/product-grid";
+import { Lineup } from "@/components/renders";
 import { ContactBand, PageTop } from "@/components/sections";
 import { pageMeta } from "@/lib/seo";
 
@@ -15,7 +15,7 @@ export default function AboutPage() {
       <PageTop title="We make software that solves a real problem, then keep improving it">
         <p>DCW is a technology and product development brand. We build our own products and platforms for others.</p>
       </PageTop>
-      <ProductPanels />
+      <Lineup />
       <section className="wrap band split">
         <h2>Different products, one way of building</h2>
         <div className="prose text-lg">

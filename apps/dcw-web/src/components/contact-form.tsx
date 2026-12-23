@@ -52,13 +52,13 @@ export function ContactForm() {
       <Field label="What do you want to build?" hint="At least 20 characters.">
         <textarea id="body" name="body" required minLength={20} maxLength={5000} rows={7} aria-describedby="body-hint" />
       </Field>
-      <button type="submit" disabled={state === "submitting"} className="btn btn-gold min-w-44">
+      <button type="submit" disabled={state === "submitting"} className="btn btn-solid min-w-44">
         {state === "submitting" ? "Sending…" : "Send message"}
       </button>
       <p className="muted text-base">We use these details only to reply to you.</p>
       <div role="status" aria-live="polite">
         {state === "success" ? (
-          <p className="border-l-4 border-[color:var(--ok)] pl-4 text-lg font-semibold">
+          <p className="border-l-2 border-[color:var(--ok)] pl-4 text-lg font-medium">
             {mailto ? (
               <>
                 One more step: <a className="link" href={mailto}>open your email draft</a> and press send.
@@ -69,7 +69,7 @@ export function ContactForm() {
           </p>
         ) : null}
         {state === "error" ? (
-          <p className="border-l-4 border-[color:var(--danger)] pl-4 text-lg font-semibold text-[color:var(--danger)]">
+          <p className="border-l-2 border-[color:var(--danger)] pl-4 text-lg font-medium text-[color:var(--danger)]">
             {message} Your message is still in the form.
           </p>
         ) : null}

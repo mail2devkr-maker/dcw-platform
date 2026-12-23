@@ -28,15 +28,14 @@
 }
 
 .theme-dcw {
-  --canvas: #ffffff;
-  --ink: #1b1022;
-  --ink-muted: #5b5063;
-  --line: #ddd6e0;
-  --marigold: #ffb423;
-  --plum: #35103f;
-  --plum-ink: #e9dcee;
-  --danger: #b3142b;
-  --ok: #14684a;
+  --canvas: #060505;
+  --raised: #100d0b;
+  --ink: #f1ebe2;
+  --ink-muted: #aaa297;
+  --line: #2c2723;
+  --accent: #e3bd84;
+  --danger: #ff8d7d;
+  --ok: #7fdcae;
 }
 
 .theme-irish {

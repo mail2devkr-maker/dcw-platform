@@ -46,7 +46,7 @@ export default function SwarnanjaliJewelsProjectPage() {
         title="A full jewellery store, online"
         actions={
           <>
-            <a href={product.href} className="btn btn-ink">Visit the live store</a>
+            <a href={product.href} className="btn btn-solid">Visit the live store</a>
             <Link href="/products" className="btn btn-line">All products</Link>
           </>
         }

@@ -46,7 +46,7 @@ export default function Lam360Page() {
         title="See what matters, live"
         actions={
           <>
-            <Link href="/contact" className="btn btn-gold">Ask about LAM360</Link>
+            <Link href="/contact" className="btn btn-solid">Ask about LAM360</Link>
             <Link href="/products" className="btn btn-line">All products</Link>
           </>
         }

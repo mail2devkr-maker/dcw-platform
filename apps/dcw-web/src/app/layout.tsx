@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#060505", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const graph = [

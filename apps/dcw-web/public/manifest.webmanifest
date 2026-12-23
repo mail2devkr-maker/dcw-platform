@@ -4,8 +4,8 @@
   "description": "Digital products, designed and built.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#060505",
+  "theme_color": "#060505",
   "icons": [
     {
       "src": "/icon.svg",

@@ -17,7 +17,7 @@ export default function ContactPage() {
       </PageTop>
       <div className="wrap grid gap-14 pb-[clamp(3.75rem,8vw,7.5rem)] lg:grid-cols-[7fr_5fr]">
         <ContactForm />
-        <aside className="gold self-start p-[clamp(1.5rem,3vw,2.75rem)]">
+        <aside className="raised self-start p-[clamp(1.5rem,3vw,2.75rem)]">
           <h2 className="text-[1.7rem]">What helps us most</h2>
           <ul className="mt-5 list-disc space-y-3 pl-5 text-lg">
             <li>The problem, and who has it today</li>
@@ -26,8 +26,8 @@ export default function ContactPage() {
             <li>Any date you are working towards</li>
           </ul>
           <p className="mt-7">
-            Using FastQue already? Go to <a className="font-bold underline underline-offset-4" href="https://fastque.com">fastque.com</a>.
-            Found a security problem? See <Link className="font-bold underline underline-offset-4" href="/security">how to report it</Link>.
+            Using FastQue already? Go to <a className="link" href="https://fastque.com">fastque.com</a>.
+            Found a security problem? See <Link className="link" href="/security">how to report it</Link>.
           </p>
         </aside>
       </div>
