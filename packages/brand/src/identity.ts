@@ -2,6 +2,9 @@ export const DCW = {
   shortName: "DCW",
   publicName: "DCW",
   tagline: "Technology and product development for practical work.",
+  /** Search and social snippet: kept under 160 characters so it is not cut off. */
+  metaDescription:
+    "DCW designs and builds web platforms, online stores, mobile apps, AI workflows and games, including FastQue, IRISH and Swarnanjali Jewels.",
   definition:
     "DCW is a technology and product development brand focused on digital products, AI-enabled solutions, web platforms, business automation systems, games, and practical software ventures. FastQue and IRISH are products powered by DCW; LAM360 and ASHENGRID: SURVIVAL are active products in development.",
 } as const;

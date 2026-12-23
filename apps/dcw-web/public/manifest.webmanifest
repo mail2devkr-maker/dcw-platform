@@ -1,9 +1,26 @@
 {
   "name": "DCW",
   "short_name": "DCW",
+  "description": "Digital products, designed and built.",
   "start_url": "/",
-  "display": "standalone",
-  "background_color": "#05070D",
-  "theme_color": "#05070D",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

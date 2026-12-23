@@ -1,30 +1,31 @@
-import { Container, Eyebrow } from "@dcw/ui";
+import Link from "next/link";
+import { PageTop } from "@/components/sections";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Terms",
-  description: "Terms of use for the public DCW website.",
+  description: "Terms for using the public DCW and IRISH websites, including products still in development and access to private systems.",
   path: "/terms",
 });
 
 export default function TermsPage() {
   return (
-    <main id="main" className="dcw-page">
-      <Container className="py-16 sm:py-20">
-        <Eyebrow>Legal</Eyebrow>
-        <h1 className="font-display mt-3 text-4xl">Terms</h1>
-        <div className="mt-8 max-w-2xl space-y-4 text-[color:var(--ink-muted)]">
+    <main id="main">
+      <PageTop title="Terms" />
+      <div className="wrap pb-[clamp(3.75rem,8vw,7.5rem)]">
+        <div className="prose text-lg">
           <p>
-            The public DCW and IRISH websites describe products that are under active development. Information is
-            provided as-is, without a warranty that features are complete or available for production use.
+            The public DCW and IRISH websites describe products, some of which are still in development. The information
+            is provided as it is, without a warranty that every feature is complete or ready for production use.
           </p>
           <p>
-            IRISH source is published on GitHub under the owner’s repository. These websites are not a license to
-            privileged runtime access, MCP, OAuth, or any owner-only control surface.
+            These websites do not give you a licence to IRISH source code, or permission to use its private runtime, sign-in
+            or owner-only controls.
           </p>
-          <p>Do not attempt to use this site to reach private infrastructure.</p>
+          <p>Do not use this site to try to reach private infrastructure.</p>
+          <p>Questions about these terms? <Link href="/contact" className="link">Write to us</Link>.</p>
         </div>
-      </Container>
+      </div>
     </main>
   );
 }

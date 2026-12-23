@@ -16,3 +16,14 @@ test("pageMeta produces canonical URL and OpenGraph metadata", () => {
   assert.equal(meta.openGraph?.siteName, "DCW");
   assert.equal(meta.openGraph?.locale, "en_IN");
 });
+
+test("every page carries the share image for link previews", () => {
+  const meta = pageMeta({ title: "Contact", description: "Contact DCW", path: "/contact" });
+  assert.match(JSON.stringify(meta.openGraph?.images), /\/opengraph-image/);
+  assert.match(JSON.stringify(meta.twitter?.images), /\/opengraph-image/);
+});
+
+test("absolute titles are not given a second DCW suffix", () => {
+  const meta = pageMeta({ title: "LAM360 by DCW", description: "LAM360", path: "/products/lam360", absoluteTitle: true });
+  assert.deepEqual(meta.title, { absolute: "LAM360 by DCW" });
+});

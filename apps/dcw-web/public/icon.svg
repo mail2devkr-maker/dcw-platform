@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DCW">
-  <rect width="64" height="64" fill="#161412"/>
-  <text x="32" y="42" text-anchor="middle" font-size="22" font-family="Georgia, serif" fill="#F3EEE4">DCW</text>
-  <rect x="18" y="48" width="28" height="1.5" fill="#C4B49A"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DCW"><rect width="64" height="64" rx="12" fill="#ffb423"/><path fill-rule="evenodd" d="M15 13h17c12 0 19 7.6 19 19s-7 19-19 19H15zm12 11v16h4.5c4.7 0 7.5-2.9 7.5-8s-2.8-8-7.5-8z" fill="#1b1022"/></svg>

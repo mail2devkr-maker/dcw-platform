@@ -28,20 +28,15 @@
 }
 
 .theme-dcw {
-  --canvas: #05070d;
-  --canvas-strong: #080c15;
-  --ink: #f4f8ff;
-  --ink-muted: #94a3b8;
-  --line: rgba(148, 163, 184, 0.16);
-  --line-strong: rgba(103, 232, 249, 0.38);
-  --surface: rgba(12, 18, 31, 0.78);
-  --surface-2: rgba(16, 24, 41, 0.88);
-  --accent: #67e8f9;
-  --accent-strong: #22d3ee;
-  --metal: #93a4bd;
-  --cool: #8b5cf6;
-  --danger: #fb7185;
-  --ok: #5eead4;
+  --canvas: #ffffff;
+  --ink: #1b1022;
+  --ink-muted: #5b5063;
+  --line: #ddd6e0;
+  --marigold: #ffb423;
+  --plum: #35103f;
+  --plum-ink: #e9dcee;
+  --danger: #b3142b;
+  --ok: #14684a;
 }
 
 .theme-irish {
