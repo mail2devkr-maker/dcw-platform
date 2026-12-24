@@ -18,7 +18,7 @@ export default function PrivacyPage() {
           <h2>When you write to us</h2>
           <p>
             The <Link href="/contact" className="link">contact form</Link> sends us the name, email, subject and message you
-            enter. We use them to reply, and we do not sell them.
+            enter. An email service may carry the message to us. We use your details to reply, and we do not sell them.
           </p>
           <h2>When you visit</h2>
           <p>

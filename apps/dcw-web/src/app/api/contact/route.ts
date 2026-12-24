@@ -53,6 +53,50 @@ function isEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
+const DELIVERY_FAILED = "Delivery failed. Please try again later.";
+/** Resend's shared sender. It only delivers to the address that owns the Resend account. */
+const DEFAULT_FROM = "DCW website <onboarding@resend.dev>";
+
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const recentSends = new Map<string, number[]>();
+
+/** Best effort: each server instance keeps its own count, which is enough to slow a simple script. */
+function isRateLimited(request: Request): boolean {
+  const visitor = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const now = Date.now();
+  const recent = (recentSends.get(visitor) ?? []).filter((time) => now - time < WINDOW_MS);
+  if (recent.length >= MAX_PER_WINDOW) return true;
+  if (recentSends.size > 1000) recentSends.clear();
+  recentSends.set(visitor, [...recent, now]);
+  return false;
+}
+
+async function sendWithResend(apiKey: string, to: string, message: { name: string; email: string; subject: string; body: string }) {
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
+        to: [to],
+        reply_to: message.email,
+        subject: `DCW website: ${message.subject.replace(/\s+/g, " ")}`,
+        text: `From: ${message.name} <${message.email}>\n\n${message.body}`,
+      }),
+      signal: AbortSignal.timeout(8000),
+      cache: "no-store",
+      redirect: "error",
+    });
+    // The status is enough to diagnose a failure; never log the visitor's details or the key.
+    if (!response.ok) console.error(`Contact delivery failed: Resend answered ${response.status}`);
+    return response.ok;
+  } catch {
+    console.error("Contact delivery failed: Resend could not be reached");
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
   const contentTypeHeader = request.headers.get("content-type");
   const [contentTypeValue] = contentTypeHeader ? contentTypeHeader.split(";", 1) : [];
@@ -120,7 +164,7 @@ export async function POST(request: Request) {
     } catch {
       // Return the same safe delivery error for network failures and non-2xx responses.
     }
-    return jsonResponse({ ok: false, error: "Delivery failed. Please try again later." }, { status: 502 });
+    return jsonResponse({ ok: false, error: DELIVERY_FAILED }, { status: 502 });
   }
 
   const to = process.env.CONTACT_TO_EMAIL;
@@ -129,6 +173,14 @@ export async function POST(request: Request) {
       { ok: false, error: "The contact form is not available right now. Please try again later." },
       { status: 503 },
     );
+  }
+  const resendKey = process.env.RESEND_API_KEY;
+  if (resendKey) {
+    if (isRateLimited(request)) {
+      return jsonResponse({ ok: false, error: "Too many messages in a short time. Please try again in ten minutes." }, { status: 429 });
+    }
+    const sent = await sendWithResend(resendKey, to, { name, email, subject, body });
+    return sent ? jsonResponse({ ok: true }) : jsonResponse({ ok: false, error: DELIVERY_FAILED }, { status: 502 });
   }
   const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} <${email}>\n\n${body}`)}`;
   return jsonResponse({ ok: true, mailto });
