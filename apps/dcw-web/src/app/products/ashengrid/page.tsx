@@ -46,7 +46,7 @@ export default function AshengridPage() {
         title="The grid died. You didn't."
         actions={
           <>
-            <Link href="/contact" className="btn btn-gold">Ask about the game</Link>
+            <Link href="/contact" className="btn btn-solid">Ask about the game</Link>
             <Link href="/products" className="btn btn-line">All products</Link>
           </>
         }

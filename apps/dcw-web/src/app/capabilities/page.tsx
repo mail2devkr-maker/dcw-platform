@@ -19,7 +19,7 @@ export default function CapabilitiesPage() {
         <div className="rules">
           {dcwCapabilities.map((item) => (
             <article key={item.title} className="service">
-              <h2 className="text-[clamp(1.6rem,1.2rem+1.4vw,2.4rem)]">{item.title}</h2>
+              <h2>{item.title}</h2>
               <p className="muted text-lg">{item.body}</p>
               <p><SmartLink href={item.proof.href} className="link link-block">See {item.proof.label}</SmartLink></p>
             </article>

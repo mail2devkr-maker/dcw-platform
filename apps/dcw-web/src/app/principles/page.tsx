@@ -14,7 +14,7 @@ export default function PrinciplesPage() {
       <PageTop title="Seven rules we build by">
         <p>They apply to our own products and to anything we build for someone else.</p>
       </PageTop>
-      <section className="plum">
+      <section className="raised">
         <div className="wrap band grid gap-x-16 gap-y-12 md:grid-cols-2">
           {dcwPrinciples.map((item) => (
             <article key={item.title}>

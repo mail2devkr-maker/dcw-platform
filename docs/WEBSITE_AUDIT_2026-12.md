@@ -12,7 +12,7 @@ Live pages, copy and structure were matched to `apps/dcw-web` before any change.
 | 3 | High | Desktop home page opened on an empty first screen | At 1440x900 the headline started about 690 px down, centred against a very tall product column | Fixed: new hero |
 | 4 | High | No preview image when any page except home was shared | `og:image` absent on 12 of 13 pages, because page metadata replaced the root metadata | Fixed, with a test |
 | 5 | High | No clear offer or service call to action; contact page said "Collaboration, not cold outreach theatre" and exposed configuration detail | Live copy | Fixed: services, "Start a project", new contact page |
-| 6 | High | Whether the contact form delivers is unknown | It answers 503 unless `CONTACT_WEBHOOK_URL` or `CONTACT_TO_EMAIL` is set; not submitted on live | **Open: owner to confirm** |
+| 6 | High | The contact form does not deliver | One live test on 24 December 2026 returned 503: neither `CONTACT_WEBHOOK_URL` nor `CONTACT_TO_EMAIL` is set | **Open: owner to choose a destination** |
 | 7 | Medium | Home, Products and What is DCW were served as "Loading…" until JavaScript ran | Text present in the static HTML | Fixed: `loading.tsx` removed |
 | 8 | Medium | Status pills had no padding | Tailwind did not scan `packages/ui` | Fixed: replaced |
 | 9 | Medium | Descriptions of 327 characters were cut off in search; titles ended "DCW — DCW" | Home, What is DCW, LAM360, ASHENGRID, Swarnanjali | Fixed: under 160 characters, single suffix |

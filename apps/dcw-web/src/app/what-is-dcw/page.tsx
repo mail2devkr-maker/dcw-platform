@@ -1,6 +1,6 @@
 import { DCW, siteUrl } from "@dcw/brand";
 import { JsonLd } from "@/components/json-ld";
-import { ProductPanels } from "@/components/product-grid";
+import { Lineup } from "@/components/renders";
 import { ContactBand, PageTop } from "@/components/sections";
 import { breadcrumb, pageMeta } from "@/lib/seo";
 
@@ -73,7 +73,7 @@ export default function WhatIsDcwPage() {
       <PageTop title="What is DCW?">
         <p>{DCW.definition}</p>
       </PageTop>
-      <ProductPanels />
+      <Lineup />
 
       <section className="wrap band split">
         <h2>Which DCW is this?</h2>
@@ -89,7 +89,7 @@ export default function WhatIsDcwPage() {
         </div>
       </section>
 
-      <section className="plum">
+      <section className="raised">
         <div className="wrap band split">
           <h2>Common questions</h2>
           <div className="rules">
